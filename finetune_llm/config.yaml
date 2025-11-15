@@ -1,0 +1,33 @@
+# Dataset
+TTS_dataset: "/workspace/combined_tts_dataset_higgs"
+
+# Voice type and language
+voice_type: "all"
+
+# Model
+model_name: "meta-llama/Llama-3.2-3B"
+
+# Training Args
+epochs: 1
+batch_size: 1  # Adjust based on GPU memory
+number_processes: 4
+pad_token: 128263
+save_steps: 5000
+save_total_limit: 2
+learning_rate: 5.0e-5
+lr_scheduler_type: "constant"
+
+# Higgs Token Configuration
+# Set to true when training from scratch with Higgs dataset
+# Set to false when fine-tuning on a model that already has these tokens
+add_custom_tokens: true
+num_codebooks: 8  # Higgs uses 8 codebooks
+codebook_size: 1024  # Each codebook has 1024 codes
+base_llama_tokenizer: "meta-llama/Llama-3.2-3B"  # Base tokenizer to use when replacing
+
+# Naming and paths
+save_folder: "checkpoints_higgs_pretrain_v1"
+project_name: "higgs-tts-v1"
+run_name: "higgs-pretrain-v1"
+resume_from_checkpoint: false
+
